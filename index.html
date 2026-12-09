@@ -1025,6 +1025,11 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 .quest-rewards>.info-tip{flex-shrink:0;margin:0}
 .quest-reward-unavailable{margin:8px 0 12px;font-size:13px;color:var(--muted,var(--blue));line-height:1.5;word-break:keep-all}
 .quest-reward-unavailable[hidden]{display:none}
+
+.currency-quests[hidden],.resource-quest-totals[hidden]{display:none}
+.resource-quest-totals,.currency-quest-help{font-size:13px;line-height:1.5;word-break:keep-all}
+.currency-quests{margin:12px 0}
+.currency-quests>summary{font-size:16px;font-weight:700;cursor:pointer}
 </style></head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
@@ -1063,6 +1068,10 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <h2 data-tip-key="기초 자원">기초 자원</h2><span class="detail-summary" id="stage0DetailSummary"></span></div><span class="section-actions">
 <button data-detail-group="0" aria-label="기초 자원 상세 설정"><span class="detail-wide-label">기초 자원 </span>상세 설정</button></span>
 </div>
+<div class="quest-rewards" data-resource-quest-area="base" hidden>
+ <div class="quest-reward-options" role="group" aria-label="기초 자원 퀘스트"></div>
+ <button type="button" class="info-tip" data-tip="체크한 보상 수량은 불가사의 계산기의 보유량에 반영됩니다. 이미 받은 보상은 현재 보유량에 입력하세요." data-help-label="기초 자원 퀘스트" aria-label="기초 자원 퀘스트 설명">i</button>
+</div>
 <div class="wrap">
 <table class="prodtable" id="t1"><thead></thead><tbody></tbody></table>
 </div>
@@ -1070,6 +1079,10 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <div class="card" id="stage1">
 <div class="sectionbar">
 <h2 data-tip-key="중간 자원">중간 자원</h2>
+</div>
+<div class="quest-rewards" data-resource-quest-area="mid" hidden>
+ <div class="quest-reward-options" role="group" aria-label="중간 자원 퀘스트"></div>
+ <button type="button" class="info-tip" data-tip="체크한 보상 수량은 불가사의 계산기의 보유량에 반영됩니다. 이미 받은 보상은 현재 보유량에 입력하세요." data-help-label="중간 자원 퀘스트" aria-label="중간 자원 퀘스트 설명">i</button>
 </div>
 <div class="wrap">
 <table class="prodtable" id="t3"><thead></thead><tbody></tbody></table>
@@ -1210,6 +1223,14 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <div class="sectionbar">
 <h2 data-tip-key="디르함 현황·사용 계획">디르함 현황·사용 계획</h2>
 </div>
+<details id="currencyQuestPanel" class="currency-quests" data-resource-quest-area="currency" hidden>
+ <summary>디르함 퀘스트</summary>
+ <p class="currency-quest-help">체크한 보상은 도시 관리의 확보 금액에 반영됩니다. 이미 받은 보상은 현재 보유량에 입력하세요. 상품·자원과 함께 지급되는 보상의 체크는 생산 계산기와 연동됩니다.</p>
+ <div class="quest-rewards">
+  <div class="quest-reward-options" role="group" aria-label="디르함 퀘스트"></div>
+ </div>
+ <p class="resource-quest-totals" aria-live="polite" hidden></p>
+</details>
 <div class="settings city-settings">
 <div class="control-field"><label for="dirhamStock">현재 보유량</label><input id="dirhamStock" type="text" inputmode="text" placeholder="0" aria-describedby="dirhamStockError"></div>
 <div class="control-field"><label for="dirhamRate" data-tip-key="시간당 생산량">시간당 생산량</label><input id="dirhamRate" type="number" min="0" step="any" inputmode="decimal"></div>
@@ -1297,7 +1318,8 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <dialog id="resetDialog" aria-labelledby="resetTitle"><div class="modalhead"><h2 id="resetTitle">생산 계산기 초기화</h2><button data-close="resetDialog">닫기</button></div>
 <p class="section-guide">생산 계산기의 입력값을 기본값으로 되돌립니다.</p><button id="factory" class="danger">기본값으로 초기화</button></dialog>
 <dialog id="termHelpDialog" aria-labelledby="termHelpTitle"><div class="modalhead"><h2 id="termHelpTitle"></h2><button type="button" data-close="termHelpDialog">닫기</button></div><p id="termHelpText"></p></dialog>
-<dialog id="researchDialog" aria-labelledby="researchTitle"><div class="modalhead"><h2 id="researchTitle"></h2><button data-close="researchDialog">닫기</button></div><p id="researchInfo"></p><div class="bar"><button id="currentResearch">현재 완료 선택/해제</button><button id="targetResearch">목표 선택/해제</button></div></dialog><script>
+<dialog id="researchDialog" aria-labelledby="researchTitle"><div class="modalhead"><h2 id="researchTitle"></h2><button data-close="researchDialog">닫기</button></div><p id="researchInfo"></p><div class="bar"><button id="currentResearch">현재 완료 선택/해제</button><button id="targetResearch">목표 선택/해제</button></div></dialog><script src="resource-quests.js?v=20261209f"></script>
+<script>
 const RAW=[{"type":"통화","building":"상인","output":"금화","lv":1,"mode":"연속","min":360.0,"out":3500.0,"mat1":null,"use1":0.0,"mat2":null,"use2":0.0},{"type":"통화","building":"상인","output":"금화","lv":2,"mode":"연속","min":360.0,"out":5250.0,"mat1":null,"use1":0.0,"mat2":null,"use2":0.0},{"type":"통화","building":"상인","output":"금화","lv":3,"mode":"연속","min":360.0,"out":7900.0,"mat1":null,"use1":0.0,"mat2":null,"use2":0.0},{"type":"통화","building":"상인","output":"금화","lv":4,"mode":"연속","min":360.0,"out":11850.0,"mat1":null,"use1":0.0,"mat2":null,"use2":0.0},{"type":"통화","building":"상인","output":"금화","lv":5,"mode":"연속","min":360.0,"out":17800.0,"mat1":null,"use1":0.0,"mat2":null,"use2":0.0},{"type":"통화","building":"상인","output":"금화","lv":6,"mode":"연속","min":360.0,"out":26700.0,"mat1":null,"use1":0.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":1,"mode":"1분","min":1.0,"out":1.0,"mat1":"디르함","use1":10.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":2,"mode":"5분","min":5.0,"out":8.0,"mat1":"디르함","use1":75.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":2,"mode":"30분","min":30.0,"out":40.0,"mat1":"디르함","use1":400.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":2,"mode":"1시간","min":60.0,"out":70.0,"mat1":"디르함","use1":700.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":3,"mode":"30분","min":30.0,"out":70.0,"mat1":"디르함","use1":700.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":3,"mode":"1시간","min":60.0,"out":125.0,"mat1":"디르함","use1":1250.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":3,"mode":"2시간","min":120.0,"out":225.0,"mat1":"디르함","use1":2250.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":4,"mode":"30분","min":30.0,"out":100.0,"mat1":"디르함","use1":1000.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":4,"mode":"1시간","min":60.0,"out":180.0,"mat1":"디르함","use1":1800.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":4,"mode":"2시간","min":120.0,"out":320.0,"mat1":"디르함","use1":3200.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":5,"mode":"30분","min":30.0,"out":160.0,"mat1":"디르함","use1":1600.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":5,"mode":"1시간","min":60.0,"out":290.0,"mat1":"디르함","use1":2900.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":5,"mode":"2시간","min":120.0,"out":510.0,"mat1":"디르함","use1":5100.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":6,"mode":"30분","min":30.0,"out":240.0,"mat1":"디르함","use1":2400.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":6,"mode":"1시간","min":60.0,"out":430.0,"mat1":"디르함","use1":4300.0,"mat2":null,"use2":0.0},{"type":"기초 자원","building":"낙타 농장","output":"낙타","lv":6,"mode":"2시간","min":120.0,"out":770.0,"mat1":"디르함","use1":7700.0,"mat2":null,"use2":0.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":1,"mode":"1분","min":1.0,"out":30.0,"mat1":"커피콩","use1":100.0,"mat2":"황동","use2":50.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":2,"mode":"5분","min":5.0,"out":200.0,"mat1":"커피콩","use1":750.0,"mat2":"황동","use2":300.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":2,"mode":"30분","min":30.0,"out":1100.0,"mat1":"커피콩","use1":4100.0,"mat2":"황동","use2":1650.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":2,"mode":"1시간","min":60.0,"out":1900.0,"mat1":"커피콩","use1":7100.0,"mat2":"황동","use2":2850.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":3,"mode":"30분","min":30.0,"out":1800.0,"mat1":"커피콩","use1":6750.0,"mat2":"황동","use2":2700.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":3,"mode":"1시간","min":60.0,"out":3250.0,"mat1":"커피콩","use1":12200.0,"mat2":"황동","use2":4900.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":3,"mode":"2시간","min":120.0,"out":5750.0,"mat1":"커피콩","use1":21500.0,"mat2":"황동","use2":8600.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":4,"mode":"30분","min":30.0,"out":2700.0,"mat1":"커피콩","use1":10000.0,"mat2":"황동","use2":4000.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":4,"mode":"1시간","min":60.0,"out":4850.0,"mat1":"커피콩","use1":18200.0,"mat2":"황동","use2":7300.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":4,"mode":"2시간","min":120.0,"out":8650.0,"mat1":"커피콩","use1":32500.0,"mat2":"황동","use2":13000.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":5,"mode":"30분","min":30.0,"out":4000.0,"mat1":"커피콩","use1":15000.0,"mat2":"황동","use2":6000.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":5,"mode":"1시간","min":60.0,"out":7200.0,"mat1":"커피콩","use1":27000.0,"mat2":"황동","use2":10800.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":5,"mode":"2시간","min":120.0,"out":12800.0,"mat1":"커피콩","use1":48000.0,"mat2":"황동","use2":19200.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":6,"mode":"30분","min":30.0,"out":6000.0,"mat1":"커피콩","use1":22500.0,"mat2":"황동","use2":9000.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":6,"mode":"1시간","min":60.0,"out":10800.0,"mat1":"커피콩","use1":40500.0,"mat2":"황동","use2":16200.0},{"type":"상품","building":"커피 제조자","output":"커피","lv":6,"mode":"2시간","min":120.0,"out":19200.0,"mat1":"커피콩","use1":72000.0,"mat2":"황동","use2":29000.0},{"type":"상품","building":"향 제조자","output":"향","lv":1,"mode":"1분","min":1.0,"out":15.0,"mat1":"몰약","use1":40.0,"mat2":"황동","use2":20.0},{"type":"상품","building":"향 제조자","output":"향","lv":2,"mode":"5분","min":5.0,"out":125.0,"mat1":"몰약","use1":310.0,"mat2":"황동","use2":150.0},{"type":"상품","building":"향 제조자","output":"향","lv":2,"mode":"30분","min":30.0,"out":680.0,"mat1":"몰약","use1":1700.0,"mat2":"황동","use2":800.0},{"type":"상품","building":"향 제조자","output":"향","lv":2,"mode":"1시간","min":60.0,"out":1200.0,"mat1":"몰약","use1":3000.0,"mat2":"황동","use2":1450.0},{"type":"상품","building":"향 제조자","output":"향","lv":3,"mode":"30분","min":30.0,"out":1150.0,"mat1":"몰약","use1":2900.0,"mat2":"황동","use2":1400.0},{"type":"상품","building":"향 제조자","output":"향","lv":3,"mode":"1시간","min":60.0,"out":2100.0,"mat1":"몰약","use1":5250.0,"mat2":"황동","use2":2500.0},{"type":"상품","building":"향 제조자","output":"향","lv":3,"mode":"2시간","min":120.0,"out":3700.0,"mat1":"몰약","use1":9250.0,"mat2":"황동","use2":4500.0},{"type":"상품","building":"향 제조자","output":"향","lv":4,"mode":"30분","min":30.0,"out":1700.0,"mat1":"몰약","use1":4250.0,"mat2":"황동","use2":2050.0},{"type":"상품","building":"향 제조자","output":"향","lv":4,"mode":"1시간","min":60.0,"out":3050.0,"mat1":"몰약","use1":7650.0,"mat2":"황동","use2":3650.0},{"type":"상품","building":"향 제조자","output":"향","lv":4,"mode":"2시간","min":120.0,"out":5450.0,"mat1":"몰약","use1":13500.0,"mat2":"황동","use2":6500.0},{"type":"상품","building":"향 제조자","output":"향","lv":5,"mode":"30분","min":30.0,"out":2550.0,"mat1":"몰약","use1":6400.0,"mat2":"황동","use2":3050.0},{"type":"상품","building":"향 제조자","output":"향","lv":5,"mode":"1시간","min":60.0,"out":4600.0,"mat1":"몰약","use1":11500.0,"mat2":"황동","use2":5500.0},{"type":"상품","building":"향 제조자","output":"향","lv":5,"mode":"2시간","min":120.0,"out":8150.0,"mat1":"몰약","use1":20500.0,"mat2":"황동","use2":9800.0},{"type":"상품","building":"향 제조자","output":"향","lv":6,"mode":"30분","min":30.0,"out":3800.0,"mat1":"몰약","use1":9500.0,"mat2":"황동","use2":4550.0},{"type":"상품","building":"향 제조자","output":"향","lv":6,"mode":"1시간","min":60.0,"out":6850.0,"mat1":"몰약","use1":17000.0,"mat2":"황동","use2":8200.0},{"type":"상품","building":"향 제조자","output":"향","lv":6,"mode":"2시간","min":120.0,"out":12150.0,"mat1":"몰약","use1":30500.0,"mat2":"황동","use2":14500.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":1,"mode":"1분","min":1.0,"out":8.0,"mat1":"석유","use1":15.0,"mat2":"황동","use2":30.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":2,"mode":"5분","min":5.0,"out":60.0,"mat1":"석유","use1":110.0,"mat2":"황동","use2":200.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":2,"mode":"30분","min":30.0,"out":325.0,"mat1":"석유","use1":600.0,"mat2":"황동","use2":1100.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":2,"mode":"1시간","min":60.0,"out":570.0,"mat1":"석유","use1":1000.0,"mat2":"황동","use2":1950.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":3,"mode":"30분","min":30.0,"out":550.0,"mat1":"석유","use1":1000.0,"mat2":"황동","use2":1900.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":3,"mode":"1시간","min":60.0,"out":990.0,"mat1":"석유","use1":1800.0,"mat2":"황동","use2":3400.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":3,"mode":"2시간","min":120.0,"out":1750.0,"mat1":"석유","use1":3200.0,"mat2":"황동","use2":6000.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":4,"mode":"30분","min":30.0,"out":830.0,"mat1":"석유","use1":1500.0,"mat2":"황동","use2":2800.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":4,"mode":"1시간","min":60.0,"out":1500.0,"mat1":"석유","use1":2700.0,"mat2":"황동","use2":5100.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":4,"mode":"2시간","min":120.0,"out":2650.0,"mat1":"석유","use1":4800.0,"mat2":"황동","use2":9000.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":5,"mode":"30분","min":30.0,"out":1250.0,"mat1":"석유","use1":2250.0,"mat2":"황동","use2":4250.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":5,"mode":"1시간","min":60.0,"out":2250.0,"mat1":"석유","use1":4100.0,"mat2":"황동","use2":7650.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":5,"mode":"2시간","min":120.0,"out":4000.0,"mat1":"석유","use1":7250.0,"mat2":"황동","use2":13500.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":6,"mode":"30분","min":30.0,"out":1900.0,"mat1":"석유","use1":3450.0,"mat2":"황동","use2":6450.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":6,"mode":"1시간","min":60.0,"out":3400.0,"mat1":"석유","use1":6150.0,"mat2":"황동","use2":11500.0},{"type":"상품","building":"오일 램프 제조자","output":"오일 램프","lv":6,"mode":"2시간","min":120.0,"out":6000.0,"mat1":"석유","use1":11000.0,"mat2":"황동","use2":20500.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":1,"mode":"1분","min":1.0,"out":5.0,"mat1":"면화","use1":25.0,"mat2":"몰약","use2":25.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":2,"mode":"5분","min":5.0,"out":35.0,"mat1":"면화","use1":180.0,"mat2":"몰약","use2":190.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":2,"mode":"30분","min":30.0,"out":190.0,"mat1":"면화","use1":950.0,"mat2":"몰약","use2":1010.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":2,"mode":"1시간","min":60.0,"out":330.0,"mat1":"면화","use1":1650.0,"mat2":"몰약","use2":1750.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":3,"mode":"30분","min":30.0,"out":330.0,"mat1":"면화","use1":1650.0,"mat2":"몰약","use2":1750.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":3,"mode":"1시간","min":60.0,"out":600.0,"mat1":"면화","use1":3000.0,"mat2":"몰약","use2":3200.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":3,"mode":"2시간","min":120.0,"out":1050.0,"mat1":"면화","use1":5250.0,"mat2":"몰약","use2":5600.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":4,"mode":"30분","min":30.0,"out":500.0,"mat1":"면화","use1":2500.0,"mat2":"몰약","use2":2650.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":4,"mode":"1시간","min":60.0,"out":900.0,"mat1":"면화","use1":4500.0,"mat2":"몰약","use2":4750.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":4,"mode":"2시간","min":120.0,"out":1600.0,"mat1":"면화","use1":8000.0,"mat2":"몰약","use2":8450.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":5,"mode":"30분","min":30.0,"out":750.0,"mat1":"면화","use1":3750.0,"mat2":"몰약","use2":4000.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":5,"mode":"1시간","min":60.0,"out":1350.0,"mat1":"면화","use1":6750.0,"mat2":"몰약","use2":7150.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":5,"mode":"2시간","min":120.0,"out":2400.0,"mat1":"면화","use1":12000.0,"mat2":"몰약","use2":12700.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":6,"mode":"30분","min":30.0,"out":1100.0,"mat1":"면화","use1":5500.0,"mat2":"몰약","use2":5850.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":6,"mode":"1시간","min":60.0,"out":2000.0,"mat1":"면화","use1":10000.0,"mat2":"몰약","use2":10500.0},{"type":"상품","building":"카펫 제조자","output":"카펫","lv":6,"mode":"2시간","min":120.0,"out":3500.0,"mat1":"면화","use1":17500.0,"mat2":"몰약","use2":18500.0}];
 const BUY={"커피콩":{"unit":167.0,"gold":21.6,"camel":1.0},"몰약":{"unit":73.0,"gold":21.5,"camel":1.0},"석유":{"unit":16.45,"gold":21.7,"camel":1.0},"면화":{"unit":18.3,"gold":16.67,"camel":1.0},"황동":{"unit":124.44,"gold":21.56,"camel":1.0}};
 // HoH Wiki wonder definitions and coreData 1a84394 expansion groups.
@@ -1323,7 +1345,7 @@ const productOrder=['커피','향','오일 램프','카펫'];
 const rawOrder=['커피콩','황동','몰약','석유','면화'];
 // Heroes of History Wiki, Allied Cultures → The Desert Trail Gambit (Petra) → Quests.
 const PETRA_QUEST_REWARDS = {
-  seed: {title:'씨앗에서 정상까지', items:{'향':7000,'오일 램프':1500}},
+  seed: {title:'씨앗에서 정상까지', items:{'커피콩':12500,'향':7000,'오일 램프':1500}},
   distinction: {title:'탁월함의 증표', items:{'커피':25000,'향':14000,'오일 램프':3000,'카펫':1500}}
 };
 function questRewards(){return activeWonder==='petra'?PETRA_QUEST_REWARDS:{};}
@@ -1508,7 +1530,7 @@ function productCycleMinutes(name){
 function purchaseRowData(raw,consumptionMap=null){
   const consumed=consumptionMap?num(consumptionMap[raw],0):rawConsumption(raw);
   const stock=num(app.rawStocks[raw],0);
-  const availableStock=stock;
+  const availableStock=stock+selectedQuestBonus(raw);
   const need=consumptionMap&&consumed<=0?0:Math.max(0,consumed-availableStock);
   const b=BUY[raw];
   const gold=need>0&&b?Math.ceil((need/b.unit*b.gold)-1e-12):0,camel=need>0&&b?Math.ceil((need/b.unit*b.camel)-1e-12):0;
@@ -1517,7 +1539,7 @@ function purchaseRowData(raw,consumptionMap=null){
 function purchaseTotals(consumptionMap=null){const rows=rawOrder.map(r=>purchaseRowData(r,consumptionMap));return {rows,gold:rows.reduce((s,r)=>s+r.gold,0),camel:rows.reduce((s,r)=>s+r.camel,0)};}
 function resourceConsumption(name){const p=purchaseTotals();return name==='금화'?p.gold:p.camel;}
 function resourceRequiredHours(name,consumption){
-  const s=app.resources[name],shortfall=Math.max(0,consumption-s.stock);if(shortfall===0)return 0;
+  const s=app.resources[name],shortfall=Math.max(0,consumption-plannedNativeStock(name));if(shortfall===0)return 0;
   if(resourceDetailEnabled(name)){
     if(resourceActualBuildings(name)<=0)return null;
     if(name==='금화'){const perHour=resourceOutputForHours(name,1);return perHour>0?shortfall/perHour:null;}
@@ -1641,9 +1663,13 @@ function commitRow(el,group,name){
 }
 
 function selectedQuestBonus(name) {
+  if(activeWonder!=='petra')return 0;
+  const selected=app.settings.questRewards;
+  const resourceBonus=resourceQuestTotals(selected)[name]||0;
   return Object.entries(questRewards()).reduce((total,[phase,reward]) =>
-    total + (app.settings.questRewards[phase] ? reward.items[name] || 0 : 0),0);
+    total + (selected[phase]===true ? reward.items[name] || 0 : 0),resourceBonus);
 }
+function plannedNativeStock(name){return num(app.resources[name].stock)+selectedQuestBonus(name);}
 function plannedProductStock(name) {
   return app.products[name].stock + selectedQuestBonus(name);
 }
@@ -1651,11 +1677,16 @@ function syncQuestRewards() {
   const options=$('wikiQuestRewards');
   const rewards=questRewards();
   const hasRewards=Object.keys(rewards).length>0;
+  const selected=app.settings.questRewards;
+  const seed=rewards.seed;
+  renderResourceQuests(selected,hasRewards,seed?[
+    ['seed',seed.title,seed.items,selected.seed===true],
+  ]:[]);
   $('questRewardGroup').hidden=!hasRewards;
   $('questRewardUnavailable').hidden=hasRewards;
   if(hasRewards&&!options.hasChildNodes()){
     options.innerHTML=Object.entries(rewards).map(([phase,{title,items}])=>{
-      const amounts=Object.entries(items).map(([name,qty])=>name+' +'+fmtQty(qty)).join(' · ');
+      const amounts=Object.entries(items).filter(([name])=>productOrder.includes(name)).map(([name,qty])=>name+' +'+fmtQty(qty)).join(' · ');
       return '<label><input type="checkbox" data-quest-phase="'+phase+'"><span><strong>'+title+'</strong><small>'+amounts+'</small></span></label>';
     }).join('');
   }
@@ -1711,7 +1742,7 @@ function sleepLv6PerBuildingOutput(name,h){
   return outputForInfoHappy(p,h,1,name==='금화',100);
 }
 function sleepResourcePower(name){
-  const h=sleepPrepHours(),totals=sleepPurchaseTotals(),required=name==='금화'?totals.gold:totals.camel,produced=resourceOutputForHours(name,h),stock=num(app.resources[name].stock,0),projected=stock+produced,remain=projected-required;
+  const h=sleepPrepHours(),totals=sleepPurchaseTotals(),required=name==='금화'?totals.gold:totals.camel,produced=resourceOutputForHours(name,h),stock=plannedNativeStock(name),projected=stock+produced,remain=projected-required;
   const ref=sleepLv6PerBuildingOutput(name,h);
   const currentFallback=resourceCurrentLv6Equivalent(name)*100;
   const current=ref>0?produced/ref*100:currentFallback;
@@ -1792,7 +1823,7 @@ function adjustedRawConsumption(){
 }
 function resourceAdjustment(name,pa){
   const current=resourceCurrentLv6Equivalent(name);
-  const pur=purchaseTotals(adjustedRawConsumption(pa)),cons=name==='금화'?pur.gold:pur.camel,remain=resourceOutput(name)+(cons>0?num(app.resources[name].stock)-cons:0),perBuilding=resourceLv6PerBuildingOutput(name);
+  const pur=purchaseTotals(adjustedRawConsumption(pa)),cons=name==='금화'?pur.gold:pur.camel,remain=resourceOutput(name)+(cons>0?plannedNativeStock(name)-cons:0),perBuilding=resourceLv6PerBuildingOutput(name);
   if(remain<0){if(perBuilding<=0)return {kind:'자원',name,remain,current,status:'warn'};const rawDelta=(-remain)/perBuilding,suggested=ceil2(current+rawDelta);return {kind:'자원',name,remain,current,delta:Math.max(0,suggested-current),suggested,status:'up'};}
   if(remain>0&&perBuilding>0&&current>0){const rawReducible=Math.min(current,remain/perBuilding);if(rawReducible>1e-10){const suggested=ceil2(Math.max(0,current-rawReducible)),safe=Math.max(0,current-suggested);if(safe>=0.005)return {kind:'자원',name,remain,current,delta:-safe,suggested,status:'down'};return {kind:'자원',name,remain,current,delta:-rawReducible,suggested:current,status:'down-tiny'};}}
   return {kind:'자원',name,remain,current,delta:0,suggested:ceil2(current),status:'keep'};
@@ -1863,8 +1894,8 @@ function normalizeLoaded(obj){
   delete d.settings.resourceBuildingEnabled;
   for(const name of resourceOrder)d.resources[name].hourlyRate=normalizeHourlyRate(d.resources[name].hourlyRate);
   const selections = d.settings.questRewards;
-  d.settings.questRewards = Object.fromEntries(Object.keys(questRewards())
-    .map(phase => [phase,selections?.[phase]===true]));
+  d.settings.questRewards = activeWonder==='petra'?{...normalizeResourceQuests(selections),
+    ...Object.fromEntries(Object.keys(questRewards()).map(phase => [phase,selections?.[phase]===true]))}:{};
   d.settings.wLv=clamp(parseInt(d.settings.wLv)||0,0,50);d.settings.baseH=Math.max(0,num(d.settings.baseH,0));d.settings.sleepPrepH=d.settings.sleepPrepH===''||d.settings.sleepPrepH===null||d.settings.sleepPrepH===undefined?'':Math.max(0,num(d.settings.sleepPrepH,0));const sleepCycles=['long','30분','1시간','2시간'];if(!sleepCycles.includes(d.settings.sleepCycle))d.settings.sleepCycle='2시간';d.settings.sleepCount=Math.max(0,Math.floor(num(d.settings.sleepCount,3)));
   d.wonder.cur=clamp(parseInt(d.wonder.cur)||0,0,50);d.wonder.tgt=Math.max(d.wonder.cur,clamp(parseInt(d.wonder.tgt)||0,0,50));
   for(const n of resourceOrder){const s=d.resources[n];s.lv=clamp(parseInt(s.lv)||1,1,6);s.bldgs=Math.max(0,num(s.bldgs,0));s.irrigation=normalizedHappiness(s.irrigation,100);s.stock=Math.round(num(s.stock,0));s.hours=s.hours===''||s.hours===null||s.hours===undefined?'':Math.max(0,num(s.hours,0));if(n==='금화')s.mode='연속';else{const modes=modesFor(resourceBuilding[n],s.lv);if(!modes.includes(s.mode))s.mode=modes[0]||s.mode;}}
@@ -2260,7 +2291,7 @@ wonderTime=function(name){
  return need>0?timeToNative(name,Math.max(0,need-plannedProductStock(name))):0;
 };
 resourceRequiredHours=function(name,amount){
- const shortfall=Math.max(0,amount-num(app.resources[name].stock));
+ const shortfall=Math.max(0,amount-plannedNativeStock(name));
  if(!useResourceHourlyRate(name))return timeToNative(name,shortfall);
  const rate=num(app.resources[name].hourlyRate);
  return shortfall===0?0:rate>0?shortfall/rate:null;
@@ -2273,8 +2304,8 @@ function questBonusBadge(reward){
 function nativeRow(name){const group=detailGroup(name),s=app[group][name],enabled=group==='resources'?resourceDetailEnabled(name):detailEnabled(name),dis=enabled?'disabled':'',out=group==='resources'?resourceOutput(name):productOutput(name),use=group==='resources'?fmtQty(resourceConsumption(name)):rawOrder.map(raw=>{
  const amount=productUse(name,raw);
  return amount>0?'<span class="material-use">'+raw+' <span>'+fmtQty(amount)+'</span></span>':'';
- }).join('')||'0',remain=s.stock+out-(group==='resources'?resourceConsumption(name):0),count=nativeRows(name).reduce((sum,r)=>sum+r.count,0);
- const reward=group==='products'?selectedQuestBonus(name):0;
+ }).join('')||'0',remain=(group==='resources'?plannedNativeStock(name)-resourceConsumption(name):s.stock)+out,count=nativeRows(name).reduce((sum,r)=>sum+r.count,0);
+ const reward=selectedQuestBonus(name);
  const badge=questBonusBadge(reward);
  const hourly=useResourceHourlyRate(name);
  const config=group==='resources'
@@ -2312,7 +2343,7 @@ renderTables=function(){
  middle.innerHTML=head([{label:'중간 자원',tip:''},'현재 보유량','구매 필요량','금화 필요량','낙타 필요량'])
   +'<tbody>'+rawOrder.map(name=>{
    const r=purchaseRowData(name);
-   return '<tr data-raw="'+name+'">'+td(name)
+   return '<tr data-raw="'+name+'">'+td(name+questBonusBadge(selectedQuestBonus(name)))
     +td(stockInput(r.stock,'data-raw-stock'))+td(fmtQty(r.need),'calc')
     +td(fmtQty(r.gold),'calc detailcol')+td(fmtQty(r.camel),'calc detailcol')+'</tr>';
   }).join('')+'</tbody>';
@@ -2340,7 +2371,7 @@ renderBonus=function(){
   ?num(app.resources[name].hourlyRate)>0:nativeRows(name).some(row=>row.count>0));
  const hasHours=names.some(name=>useResourceHourlyRate(name)
   ?resourceOutput(name)>0:nativeRows(name).some(row=>row.count>0&&detailHours(row)>0));
- const short=resourceOrder.filter(name=>app.resources[name].stock+resourceOutput(name)<resourceConsumption(name));
+ const short=resourceOrder.filter(name=>plannedNativeStock(name)+resourceOutput(name)<resourceConsumption(name));
  const status=hasHours?short.join(' · ')||'없음':hasBuildings?'운영 시간을 입력하세요.':'시간당 생산량 또는 건물 수를 입력하세요.';
  $('bonusSummary').innerHTML='<div class="metric"><span>불가사의 보너스</span><strong>'+bonusText
   +'</strong><small>'+nextText+'</small></div>'+metricBox(
@@ -2382,7 +2413,7 @@ renderAdjustment=function(){renderPurchaseBreakdown('targetPurchaseTable',purcha
 renderConversion=function(){$('tc').innerHTML=head([{label:'생산 항목',tip:''},{label:'생산 방식',tip:''},'Lv1','Lv2','Lv3','Lv4','Lv5','Lv6'])+'<tbody>'+[...resourceOrder,...productOrder].flatMap(name=>{const building=(resourceBuilding[name]||productBuilding[name]),modes=useResourceHourlyRate(name)?[name==='금화'?'연속':'30분']:[...new Set(nativeRows(name).map(r=>r.mode||app[detailGroup(name)][name].mode))];return modes.map(m=>'<tr>'+td(name)+td(m)+[1,2,3,4,5,6].map(lv=>{const p=info(building,lv,m);return td(p?fmtPower((name==='금화'?outputForInfoHappy(p,1,1,true,100):happyCycleOutput(p,100)*60/p.min)/benchmarkRate(name)*100):'—','calc');}).join('')+'</tr>');}).join('')+'</tbody>';labelInputs('convert');};
 function renderPurchaseBreakdown(id, purchases, sleepPlan = null) {
   const demandColumns = sleepPlan ? ['취침 전 소비량', '예약 필요량'] : [{label:'목표 필요량',tip:'원료 수량은 정수로 올려 표시합니다. 금화와 낙타는 올리기 전 수량에 구매 단가를 적용해 계산합니다.'}];
-  const labels = [{label:'원료',tip:''}, '구매 필요량', ...demandColumns, {label:'현재 보유량',tip:'입력한 원료 보유량입니다.'}, '금화', '낙타'];
+  const labels = [{label:'원료',tip:''}, '구매 필요량', ...demandColumns, {label:'현재 보유량',tip:'입력한 원료 보유량에 선택한 퀘스트 보상을 더한 값입니다.'}, '금화', '낙타'];
   const wholeQuantity = value => Math.ceil(value - 1e-9);
   const rows = purchases.rows.map(row => {
     const demand = sleepPlan ? [sleepPlan.before[row.raw], sleepPlan.reserved[row.raw]] : [row.consumed];
@@ -2490,6 +2521,11 @@ function initializeNativeUI(){
   saveState();
   $('cityBuildingResetStatus').textContent='건물 수 기본값 복원 완료';
  };
+ bindResourceQuests((id,checked)=>{
+  if(activeWonder!=='petra')return;
+  app.settings.questRewards[id]=checked;
+  renderAll();saveState();
+ });
  $('wikiQuestRewards').addEventListener('change',event=>{
   const phase=event.target.dataset.questPhase;
   if(!Object.hasOwn(questRewards(),phase))return;
@@ -2697,7 +2733,7 @@ sleepResourcePower=function(name,purchases=sleepPurchaseTotals()){
   const recipe=detailResourceInfo(name,row);
   return sum+outputForInfoHappy(recipe,Math.min(h,detailHours(row)),row.count,name==='금화',row.irrigation);
  },0);
- const stock=num(app.resources[name].stock),projected=stock+produced,remain=projected-required;
+ const stock=plannedNativeStock(name),projected=stock+produced,remain=projected-required;
  const ref=sleepLv6PerBuildingOutput(name,h),current=ref>0?produced/ref*100:0;
  if(required<=0||required<=stock+1e-10)return {name,current,needed:0,diff:current,required,projected,remain,status:'ok'};
  if(!(ref>0))return {name,current,needed:null,diff:null,required,projected,remain,status:'time'};
@@ -2773,11 +2809,11 @@ function canReachWonder(gross,budget,limits){
  return search(0);
 }
 function resourceReach(){
- const budget={gold:Math.max(0,app.resources['금화'].stock+resourceOutput('금화')),camel:Math.max(0,app.resources['낙타'].stock+resourceOutput('낙타'))};
+ const budget={gold:Math.max(0,plannedNativeStock('금화')+resourceOutput('금화')),camel:Math.max(0,plannedNativeStock('낙타')+resourceOutput('낙타'))};
  const limits=Object.fromEntries(rawOrder.map(raw=>{
   const rate=BUY[raw];
   const quantity=Math.min(Math.floor(budget.gold)*rate.unit/rate.gold,Math.floor(budget.camel)*rate.unit/rate.camel);
-  return [raw,Math.max(0,app.rawStocks[raw]+quantity+1e-8)];
+  return [raw,Math.max(0,app.rawStocks[raw]+selectedQuestBonus(raw)+quantity+1e-8)];
  }));
  const gross=Object.fromEntries(productOrder.map(name=>[name,0]));
  const levels=[{...gross}];
@@ -2824,8 +2860,8 @@ function cityBaseDirhamRate(){
 function cityBudgetData(){
  const c=app.city,h=c.dirhamHours===''?app.settings.baseH:c.dirhamHours;
  const baseRate=cityBaseDirhamRate(),rate=c.dirhamRate===''?baseRate:c.dirhamRate,production=rate*h;
- const spend=camelDirham(),available=c.dirhamStock+production-spend,build=constructionCost(),research=cityResearchCost(),required=num(build.dirham)+num(research.dirham),remaining=available-required,shortfall=Math.max(0,-remaining);
- const secured=c.dirhamStock+production;
+ const spend=camelDirham(),available=c.dirhamStock+selectedQuestBonus('디르함')+production-spend,build=constructionCost(),research=cityResearchCost(),required=num(build.dirham)+num(research.dirham),remaining=available-required,shortfall=Math.max(0,-remaining);
+ const secured=c.dirhamStock+selectedQuestBonus('디르함')+production;
  return {h,rate,baseRate,production,spend,available,build,research,required,remaining,shortfall,secured};
 }
 function cityMetric(label,value,bad=false,status=false,support=''){return '<div class="metric"><span>'+label+'</span><strong class="'+(bad?'bad':status?'ok':'')+'">'+value+'</strong>'+(support?'<small>'+support+'</small>':'')+'</div>';}
@@ -2852,7 +2888,7 @@ function renderCityPlanning(){
   +(c.dirhamRate===''?'시청·주택 기준':'직접 입력')+' 시간당 '+fmtBldg(d.rate)+' 디르함';
  $('dirhamUseBase').hidden = c.dirhamHours==='';
  const budgetItem=(label,value,href)=>'<div><span>'+label+'</span>'+(href?'<a href="'+href+'">'+value+'</a>':'<b>'+value+'</b>')+'</div>';
- $('dirhamBreakdown').innerHTML=budgetItem('현재 보유',compact(c.dirhamStock))
+ $('dirhamBreakdown').innerHTML=budgetItem('현재 보유',compact(c.dirhamStock+selectedQuestBonus('디르함')))
   +budgetItem('예상 생산 ('+fmtBldg(d.h)+'h)','+'+compact(d.production))
   +budgetItem('낙타 생산 비용',useResourceHourlyRate('낙타')?'직접 입력 모드 · 미반영':'−'+compact(d.spend))
   +budgetItem('건설 비용','−'+compact(num(d.build.dirham)),'#constructionCard')
