@@ -1214,6 +1214,87 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
   #panel-prod [data-prod-card] :is(.detail-open,.detail-open-btn,.section-actions > button,#resourceDetailOpen,#productDetailOpen) {min-width:76px;font-size:12px;}
 }
 </style>
+<style>
+/* Match the China wonder controls across the civilization simulators. */
+#panel-wonder [data-wonder-levels] {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin-bottom:16px;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field label {
+  width:auto;
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.5;
+  white-space:nowrap;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field > :is(.number-step,.step-wrap) {
+  width:120px;
+  min-height:40px;
+  height:40px;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field > :is(.number-step,.step-wrap) input {
+  width:0;
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  height:100%;
+}
+#panel-wonder .wonder-level-field :is(.number-arrows,.step-controls) {
+  width:28px;
+  flex-basis:28px;
+}
+#panel-wonder [data-wonder-levels] #wonderContext {min-height:46px;padding:10px 14px;gap:16px;}
+#panel-wonder #wonderView {min-height:40px;height:40px;padding:8px 12px;font-size:16px;line-height:1.35;}
+@media(max-width:720px){
+  #panel-wonder [data-wonder-levels] {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    margin-bottom:14px;
+  }
+  #panel-wonder [data-wonder-levels] .wonder-level-field {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(104px,42%);
+    gap:8px;
+    width:100%;
+  }
+  #panel-wonder [data-wonder-levels] .wonder-level-field label {font-size:14px;}
+  #panel-wonder [data-wonder-levels] .wonder-level-field > :is(.number-step,.step-wrap) {
+    width:100%;
+    max-width:none;
+    height:48px;
+    min-height:48px;
+  }
+  #panel-wonder .wonder-level-field :is(.number-arrows,.step-controls) {
+    width:38px;
+    flex-basis:38px;
+  }
+  #panel-wonder [data-wonder-levels] #wonderContext {grid-column:1/-1;min-height:42px;gap:12px;}
+  #panel-wonder #wonderView {height:44px;min-height:44px;padding:8px;font-size:14px;}
+}
+@media(max-width:359px){
+  #panel-wonder [data-wonder-levels] .wonder-level-field {
+    grid-template-columns:minmax(0,1fr) minmax(92px,40%);
+  }
+  #panel-wonder [data-wonder-levels] .wonder-level-field label {font-size:13px;}
+}
+@media(min-width:721px){
+  #panel-wonder :is(#tw,#ts,#ta) {min-width:0;}
+}
+@media(min-width:721px) and (max-width:1000px){
+  #panel-wonder #ts th {padding-inline:5px;font-size:14px;}
+}
+</style>
 </head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
@@ -1300,9 +1381,9 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <h2 data-tip-key="불가사의 목표">불가사의 목표</h2>
 <div class="settings-actions"><button id="wonderView" aria-controls="tw ts ta sleepPurchaseTable targetPurchaseTable">상세 보기 ▼</button></div>
 </div>
-<div class="settings">
-<div class="control-field"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"></div>
-<div class="control-field"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"></div><span class="wonder-context" id="wonderContext" aria-live="polite">
+<div class="settings" data-wonder-levels>
+<div class="control-field wonder-level-field"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"></div>
+<div class="control-field wonder-level-field"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"></div><span class="wonder-context" id="wonderContext" aria-live="polite">
 <span>불가사의</span><strong id="wonderContextName">페트라</strong><span>보너스</span><strong id="wonderBonusLevel"></strong>
 </span>
 
@@ -1359,7 +1440,7 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <div class="card" id="conversionCard">
 <div class="sectionbar conversion-heading">
 <h2 data-tip-key="생산력 환산표">생산력 환산표</h2>
-<p class="section-guide">현재 설정한 생산 방식만 표시합니다. 다른 방식은 생산 계산기의 생산 방식을 변경해 비교할 수 있습니다.</p>
+
 </div>
 <div id="convert" class="wrap" role="region" aria-label="레벨별 생산력 환산표" tabindex="0">
 <table class="result-table" id="tc"><thead></thead><tbody></tbody></table>
@@ -3092,7 +3173,7 @@ Object.assign(TOOLTIPS,{
  '목표 달성 현황':'설정한 운영 시간 기준으로 목표에 필요한 상품이 얼마나 남거나 부족한지 확인합니다.',
  '목표 레벨 생산력 비교':'설정한 운영 시간 안에 목표량을 만들 수 있는지 비교합니다. 보유량을 반영하고, 목표량을 넘는 상품 생산분은 제외합니다. 원료는 설정한 생산 방식에 대응하는 Lv6 기준으로 환산합니다. 금화·낙타는 부족한 원료의 구매 비용으로 계산합니다.',
  '수면 대비 자원 확보':'취침 전에 예약 생산에 필요한 원료를 확보할 수 있는지 확인합니다. 현재 보유량과 취침 전 생산·소비를 반영합니다.',
- '생산력 환산표':'Lv6 건물 1채의 생산력을 100으로 비교합니다. 상품은 30분 생산을 기준으로 하며, 행복도는 100%로 맞춥니다. 낙타도 30분 생산, 금화는 시간당 연속 생산을 기준으로 환산합니다. 대시(—)는 해당 레벨에서 사용할 수 없는 생산 방식입니다.',
+ '생산력 환산표':'Lv6 건물 1채의 생산력을 100으로 비교합니다. 상품은 30분 생산을 기준으로 하며, 행복도는 100%로 맞춥니다. 낙타도 30분 생산, 금화는 시간당 연속 생산을 기준으로 환산합니다. 대시(—)는 해당 레벨에서 사용할 수 없는 생산 방식입니다. 현재 설정한 생산 방식만 표시합니다. 다른 방식은 생산 계산기의 생산 방식을 변경해 비교할 수 있습니다.',
  '기초 자원':'금화·낙타의 보유량과 예상 생산량을 원료 구매에 필요한 수량과 비교합니다.',
  '중간 자원':'보유 원료를 입력하면 부족한 원료의 구매량과 금화·낙타 비용을 계산합니다.',
  '상품':'완료한 생산 주기를 기준으로 생산량과 소비량을 계산합니다.',
