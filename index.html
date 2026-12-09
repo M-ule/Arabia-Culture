@@ -1038,11 +1038,6 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
  #stage0 .production-section-title h2 .info-tip{margin-inline-start:2px}
  #stage0 .section-actions>button{padding-inline:10px}
 }
-@media(max-width:1100px){
- #panel-prod #productionSections #t1 td[data-label]:not(:first-child)::before{margin-bottom:6px}
- #panel-prod #productionSections #t1 tbody td:has(input[data-k="hourlyRate"],.stock-input){gap:5px}
- #panel-prod #productionSections #t1 :is(input[data-k="hourlyRate"],.stock-input){height:44px;min-height:44px}
-}
 
 .quest-rewards{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
 .quest-rewards[hidden]{display:none}
@@ -1061,7 +1056,165 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 .resource-quest-totals,.currency-quest-help{font-size:13px;line-height:1.5;word-break:keep-all}
 .currency-quests{margin:12px 0}
 .currency-quests>summary{font-size:16px;font-weight:700;cursor:pointer}
-</style></head><body>
+</style><style>
+/* Production dimensions shared with the China simulator. */
+#panel-prod [data-prod-card] > :is(.sectionbar,.section-title-row) {
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+#panel-prod [data-prod-card] .production-section-title {
+  display:flex;
+  flex:1 1 0;
+  align-items:center;
+  min-width:0;
+  flex-wrap:wrap;
+  gap:4px 10px;
+}
+#panel-prod [data-prod-card] :is(.production-title-meta,.product-title-meta) {
+  display:flex;
+  flex-wrap:wrap;
+  min-width:0;
+  font-size:13px;
+}
+#panel-prod [data-prod-card] :is(.detail-summary,.muted)[id] {
+  margin:0;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#panel-prod [data-prod-card] > :is(.sectionbar,.section-title-row) h2 {
+  flex:none;
+  padding:10px 15px;
+  font-size:21px;
+  line-height:1.45;
+}
+#panel-prod [data-prod-card] :is(.detail-open,.detail-open-btn,.section-actions > button,#resourceDetailOpen,#productDetailOpen) {
+  min-height:44px;
+  padding:8px 12px;
+  line-height:1.35;
+}
+#panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] :is(.number-step,.step-wrap) input {
+  height:100%;
+  min-height:0;
+}
+@media(min-width:1101px){
+  #panel-prod table[data-prod-grid] {table-layout:fixed;}
+  #panel-prod table[data-prod-grid] thead th:nth-child(n) {width:auto!important;}
+  #panel-prod table[data-prod-grid] thead th:first-child {width:190px!important;}
+  #panel-prod table[data-prod-grid] thead th[data-label="생산 방식"] {width:185px!important;}
+  #panel-prod table:is(#t1,#t2,#t3,#tResource,#tProduct)[data-prod-grid] thead th:is([data-label="운영 시간(h)"],[data-label="행복도(%)"]) {width:128px!important;}
+  /* These cells hold two treasure inputs or three material purchases. */
+  #panel-prod table[data-prod-grid="treasure"] thead th[data-label="현재 보유량"] {width:22%!important;}
+  #panel-prod table[data-prod-grid] :is(th,td) {
+    height:64px;
+    padding:9px 10px;
+    line-height:1.4;
+  }
+  #panel-prod table[data-prod-grid] th .term-text {white-space:normal;}
+}
+@media(max-width:1100px){
+  #panel-prod table[data-prod-grid] tbody tr {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #panel-prod table[data-prod-grid] tbody td {
+    grid-column:auto;
+    min-height:66px;
+    padding:8px;
+    gap:5px;
+    font-size:16px;
+    line-height:1.4;
+  }
+  #panel-prod table[data-prod-grid] tbody td:first-child {
+    grid-column:1/-1;
+    min-height:42px;
+    padding:9px;
+  }
+  #panel-prod table[data-prod-grid] tbody td > .mobilelabel {
+    margin:0;
+    font-size:12px;
+    line-height:1.4;
+  }
+  #panel-prod table[data-prod-grid] tbody td[data-label]:not(:first-child)::before {margin:0;}
+  #panel-prod table[data-prod-grid] tbody td > :is(select,input:not([type=checkbox]),.number-step,.step-wrap) {
+    width:100%;
+    height:48px;
+    min-height:48px;
+    font-size:16px;
+  }
+  #panel-prod table[data-prod-grid] tbody td :is(.number-step,.step-wrap) input {height:100%;min-height:0;}
+  #panel-prod table[data-prod-grid] tbody td:has(> :is(select,input:not([type=checkbox]),.number-step,.step-wrap)) {min-height:86.8px;}
+  #panel-prod table[data-prod-grid="treasure"] tbody td.viking-stock {grid-column:1/-1;}
+}
+@media(max-width:720px){
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] > :is(.sectionbar,.section-title-row) {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-bottom:14px;
+  }
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] > :is(.sectionbar,.section-title-row) h2 {
+    grid-area:1/1;
+    justify-self:start;
+    min-width:0;
+    padding:8px;
+    line-height:1.5;
+  }
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] :is(.settings-actions,.title-actions,.production-settings-actions) {display:contents;}
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] button[data-setting-action] {
+    width:100%;
+    min-width:0;
+    height:44px;
+    min-height:44px;
+    justify-self:stretch;
+    margin:0;
+    padding:7px;
+    font-size:13px;
+    white-space:normal;
+  }
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] [data-setting-action="photo"] {grid-area:1/2;}
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] [data-setting-action="save"] {grid-area:2/1;}
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] [data-setting-action="restore"] {grid-area:2/2;}
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] [data-setting-action="reset"] {grid-area:3/1;}
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] [data-setting-action="view"] {grid-area:3/2;}
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] :is(.settings,.production-settings-fields) :is(select,.number-step,.step-wrap) {
+    height:48px;
+    min-height:48px;
+  }
+  #panel-prod [data-prod-card] > :is(.sectionbar,.section-title-row) {gap:8px;margin-bottom:12px;}
+  #panel-prod [data-prod-card] > :is(.sectionbar,.section-title-row) h2 {
+    padding:8px;
+    font-size:18px;
+  }
+  #panel-prod [data-prod-card] .production-section-title {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+  }
+  #panel-prod [data-prod-card] .production-section-title :is(.production-title-meta,.product-title-meta) {
+    margin-inline-start:12px;
+    font-size:12px;
+  }
+  #panel-prod [data-prod-card] .production-section-title > :is(.detail-summary,.muted)[id] {
+    margin-inline-start:12px;
+    font-size:12px;
+  }
+  #panel-prod [data-prod-card] :is(.detail-open,.detail-open-btn,.section-actions > button,#resourceDetailOpen,#productDetailOpen) {
+    min-width:84px;
+    padding:8px 10px;
+    font-size:13px;
+  }
+  #panel-prod:not(.expanded) table[data-prod-grid="purchase"] tbody tr {grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));}
+  #panel-prod:not(.expanded) table[data-prod-grid="purchase"] tbody td:first-child {grid-column:1;min-height:66px;}
+}
+@media(max-width:359px){
+  #panel-prod [data-prod-card] > :is(.sectionbar,.section-title-row) h2 {padding:8px 6px;font-size:17px;}
+  #panel-prod [data-prod-card] :is(.detail-open,.detail-open-btn,.section-actions > button,#resourceDetailOpen,#productDetailOpen) {min-width:76px;font-size:12px;}
+}
+</style>
+</head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
 <div class="legend muted"><div class="legend-item"><span class="chip" aria-hidden="true"></span>노란 칸에 입력</div></div>
@@ -1073,15 +1226,15 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <section id="panel-prod" class="panel active" role="tabpanel" aria-labelledby="tab-prod">
 <nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage1">중간 자원</a><a href="#stage2">상품</a>
 </nav>
-<div class="card settings-card" id="productionSettings">
+<div class="card settings-card" id="productionSettings" data-prod-settings>
 <div class="sectionbar">
 <h2 data-tip-key="생산 설정">생산 설정</h2>
 <div class="settings-actions">
-<button id="photoImportBtn" type="button">사진으로 입력</button>
-<button id="manualSave" type="button" title="자동 저장과 별도로 복원할 생산 기준값을 보관합니다.">기준값 저장</button>
-<button id="manualRestore" type="button" title="별도로 저장해 둔 생산 기준값을 복원합니다." disabled>기준값 불러오기</button>
-<button id="resetBtn" class="danger">초기화</button>
-<button id="prodView" aria-controls="t1 t2 t3">상세 보기 ▼</button>
+<button id="photoImportBtn" data-setting-action="photo" type="button">사진으로 입력</button>
+<button id="manualSave" data-setting-action="save" type="button" title="자동 저장과 별도로 복원할 생산 기준값을 보관합니다.">기준값 저장</button>
+<button id="manualRestore" data-setting-action="restore" type="button" title="별도로 저장해 둔 생산 기준값을 복원합니다." disabled>기준값 불러오기</button>
+<button id="resetBtn" data-setting-action="reset" class="danger">초기화</button>
+<button id="prodView" data-setting-action="view" aria-controls="t1 t2 t3">상세 보기 ▼</button>
 </div>
 </div>
 <div class="settings">
@@ -1093,7 +1246,7 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 </div>
 </div>
 <div id="productionSections">
-<div class="card" id="stage0">
+<div class="card" id="stage0" data-prod-card>
 <div class="sectionbar">
 <div class="production-section-title">
 <h2 data-tip-key="기초 자원">기초 자원</h2><span class="detail-summary" id="stage0DetailSummary"></span></div><span class="section-actions">
@@ -1104,10 +1257,10 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
  <button type="button" class="info-tip" data-tip="체크한 보상 수량은 불가사의 계산기의 보유량에 반영됩니다. 이미 받은 보상은 현재 보유량에 입력하세요." data-help-label="기초 자원 퀘스트" aria-label="기초 자원 퀘스트 설명">i</button>
 </div>
 <div class="wrap">
-<table class="prodtable" id="t1"><thead></thead><tbody></tbody></table>
+<table class="prodtable" id="t1" data-prod-grid="standard"><thead></thead><tbody></tbody></table>
 </div>
 </div>
-<div class="card" id="stage1">
+<div class="card" id="stage1" data-prod-card>
 <div class="sectionbar">
 <h2 data-tip-key="중간 자원">중간 자원</h2>
 </div>
@@ -1116,10 +1269,10 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
  <button type="button" class="info-tip" data-tip="체크한 보상 수량은 불가사의 계산기의 보유량에 반영됩니다. 이미 받은 보상은 현재 보유량에 입력하세요." data-help-label="중간 자원 퀘스트" aria-label="중간 자원 퀘스트 설명">i</button>
 </div>
 <div class="wrap">
-<table class="prodtable" id="t3"><thead></thead><tbody></tbody></table>
+<table class="prodtable" id="t3" data-prod-grid="purchase"><thead></thead><tbody></tbody></table>
 </div>
 </div>
-<div class="card" id="stage2">
+<div class="card" id="stage2" data-prod-card>
 <div class="sectionbar">
 <div class="production-section-title">
 <h2 data-tip-key="상품">상품</h2>
@@ -1134,7 +1287,7 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 </div>
 <p id="questRewardUnavailable" class="quest-reward-unavailable" hidden>이 불가사의의 퀘스트 보상은 위키에서 확인되지 않았습니다.</p>
 <div class="wrap">
-<table class="prodtable" id="t2"><thead></thead><tbody></tbody></table>
+<table class="prodtable" id="t2" data-prod-grid="standard"><thead></thead><tbody></tbody></table>
 </div>
 </div>
 </div>
