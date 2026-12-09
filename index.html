@@ -1330,6 +1330,38 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
   #goalSummary > .metric:first-child .info-tip {--goal-help-size:22px;}
 }
 </style>
+<style>
+/* Keep the mobile photo entry and narrow-screen controls consistent. */
+#photoImportDialog .photo-files {grid-template-columns:minmax(0,1fr);}
+#photoImportDialog .photo-file label {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:6px;
+}
+#photoImportDialog #photoFiles {width:100%;max-width:100%;min-height:48px;}
+#photoImportDialog .photo-scan-actions button {min-height:44px;}
+#photoImportDialog #photoStatus:empty {display:none;}
+@media(max-width:400px) {
+  #panel-prod :is(#prodSettings,#productionSettings) :is(.control-field,.production-field,label):has(> :is(#wonder,#wonderName)) {
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;
+  }
+  #panel-prod :is(#prodSettings,#productionSettings) :is(#wonder,#wonderName) {
+    width:100%!important;
+    max-width:none!important;
+    font-size:16px;
+  }
+}
+@media(max-width:720px) {
+  :is(#panel-city,#panel-plan) :is(.research-filter button,.currency-quests > summary,#resetCityBuildings,#buildingReset,#cityBuildingReset) {min-height:44px;}
+  :is(#panel-city,#panel-plan) .currency-quests > summary {align-content:center;}
+  #photoImportDialog .photo-scan-actions button {flex:1 1 0;min-width:0;}
+}
+@media(max-width:720px) {
+  #panel-prod .happiness-combo {grid-template-columns:minmax(0,1fr) 44px;}
+  #resetDialog button {min-height:44px;}
+}
+</style>
 </head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
@@ -1593,10 +1625,8 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 </main>
 <dialog id="photoImportDialog" aria-labelledby="photoImportTitle">
 <div class="modalhead"><h2 id="photoImportTitle">게임 사진으로 입력</h2><button id="photoImportClose" type="button">닫기</button></div>
-<p class="photo-description">기초·중간 자원은 상단에 보유량이 보이는 시장 화면을 올리세요. 생산 건물 목록과 동맹 문화 생산물 화면도 함께 분석할 수 있습니다. 인식값을 확인한 뒤 적용하세요. 사진은 브라우저에서 분석합니다.</p>
-<div class="photo-file"><label for="photoFiles">게임 사진</label><input id="photoFiles" type="file" accept="image/*" multiple></div>
-<div class="bar"><button id="photoScan" type="button">사진 분석</button><button id="photoReset" type="button" disabled>사진 입력 초기화</button></div>
-<p id="photoStatus" class="status" role="status">건물 목록과 보유량 사진을 함께 선택할 수 있습니다.</p>
+<p class="photo-description">건물 목록과 보유량 화면을 한 번에 선택하세요. 분석한 값은 확인 후 적용할 수 있습니다. 기초·중간 자원은 상단에 보유량이 보이는 시장 화면을 함께 올려 주세요.</p><div class="photo-files"><div class="photo-file"><label for="photoFiles">게임 사진<input id="photoFiles" type="file" accept="image/*" multiple></label></div></div><div class="bar photo-scan-actions"><button id="photoScan" type="button">사진 분석</button><button id="photoReset" type="button" disabled>선택 초기화</button></div>
+<p id="photoStatus" class="status" role="status"></p>
 <div id="photoReview"></div>
 <div class="photo-apply-footer">
 <p id="photoApplyStatus" class="status" role="status"></p>
@@ -3950,7 +3980,7 @@ function apply(){
 function reset(){
  if(busy)return;
  el('photoFiles').value='';findings=[];render();syncClear();syncApplyStatus();
- status('건물 목록과 보유량 사진을 함께 선택할 수 있습니다.');
+ status('사진 선택을 초기화했습니다.');
 }
 function syncClear(){
  el('photoFiles').disabled=busy;
