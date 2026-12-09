@@ -529,18 +529,10 @@ input[aria-invalid]{border-color:var(--red)}
  .research-stage{margin-bottom:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 }
 @media(max-width:379px){.research-stage{grid-template-columns:1fr}}
-/* Product quest bundles share the base-settings row. */
 [hidden]{display:none!important}
 #stage2 .production-section-title{flex:1;min-width:0}
 #stage2 .production-section-title h2{flex:none}
 .product-title-meta{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;min-width:0}
-.quest-reward-note{margin:0;color:#64543e;font-size:13px;line-height:1.5;word-break:keep-all}
-.quest-reward-options{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-width:0}
-.quest-bundle{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;min-height:28px;cursor:pointer;font-size:15px;font-weight:700}
-#wikiQuestRewards .quest-bundle>input[type="checkbox"]{flex:0 0 18px;width:18px;min-width:18px;max-width:18px;height:18px;min-height:18px;margin:0;accent-color:var(--blue)}
-.quest-bundle-amounts{display:flex;flex-wrap:wrap;column-gap:4px;min-width:0;line-height:1.5}
-.quest-bundle-amounts>span{white-space:nowrap}
-.quest-bonus-badge{display:inline-block}
 
 @media(max-width:720px){
  .card{padding:12px}
@@ -561,10 +553,6 @@ input[aria-invalid]{border-color:var(--red)}
  #stage2 .production-section-title h2{grid-area:1/1;justify-self:start}
  #stage2 .section-actions{grid-area:1/2;margin:0}
  #stage2DetailSummary{grid-column:1/-1;grid-row:2;justify-self:start;margin:0}
- .quest-reward-note,.quest-reward-options{grid-column:1/-1}
- .quest-reward-options{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
- .quest-bundle{min-height:40px;align-items:flex-start;padding:5px 0}
- #wikiQuestRewards .quest-bundle>input[type="checkbox"]{margin-top:2px}
  #panel-prod:not(.expanded) #productionSections #t3 tbody tr{grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));margin-bottom:8px}
  #panel-prod:not(.expanded) #productionSections #t3 tbody td:first-child{grid-column:1;min-height:68px;background:#f9efe1;color:var(--blue);border-right:1px solid var(--line)}
  #panel-prod:not(.expanded) #productionSections #t3 tbody td:nth-child(3){border-right:0}
@@ -644,7 +632,6 @@ input[aria-invalid]{border-color:var(--red)}
  #photoReview td:first-child{grid-row:1/3;text-align:center}
 }
 /* Shared field sizing and mobile card alignment. */
-.quest-reward-note strong{color:var(--blue);font-size:16px;font-weight:800}
 .product-title-meta{align-items:center;gap:4px 10px}
 #goalSummary .metric small{display:block;line-height:1.5;overflow-wrap:anywhere}
 #ta .adjust-product-start>td{border-top:2px solid var(--line)}
@@ -732,7 +719,6 @@ input[aria-invalid]{border-color:var(--red)}
  .tabs .tab,#productionSettings #resetBtn,#researchReset{font-size:13px}
  #wonderSettings #wonderView{font-size:14px}
  #cityView,#addConstruction{font-size:16px}
- .detail-summary,.quest-reward-note{font-size:12px}
  #conversionCard #tc th{font-size:12px}
  #cityBudgetSummary .metric>strong{font-size:19px!important}
  #citySummary .metric>small{font-size:12px}
@@ -745,6 +731,7 @@ input[aria-invalid]{border-color:var(--red)}
 .tabs .tab{min-height:40px;line-height:1.35}
 .settings{gap:16px 24px;margin-top:0}
 .detail-summary{line-height:1.5}
+@media(max-width:720px){.detail-summary{font-size:12px}}
 #productionSettings .sectionbar{gap:16px;margin-bottom:16px}
 #productionSettings h2{padding:10px 12px;line-height:28px}
 #productionSections .section-actions>button{min-height:44px}
@@ -1025,6 +1012,19 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
  #construction button[data-remove-con]{padding:6px}
  #citySummary .metric>small{line-height:1.7}
 }
+
+.quest-rewards{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
+.quest-rewards[hidden]{display:none}
+.quest-rewards>.quest-reward-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:6px;flex:1;min-width:0}
+.quest-reward-options>label{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:8px;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel,#fffdf7);cursor:pointer}
+.quest-reward-options>label>input[type="checkbox"]{inline-size:18px;block-size:18px;min-inline-size:18px;min-height:18px!important;max-height:18px;margin:0;accent-color:var(--primary,var(--blue))}
+.quest-reward-options>label>span{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;min-width:0;line-height:1.35;word-break:keep-all}
+.quest-rewards label small{font-size:13px;color:var(--blue,var(--primary))}
+.quest-reward-badge[hidden]{display:none}
+.quest-reward-badge{display:block;margin-top:3px;font-size:12px;font-weight:700;color:inherit}
+.quest-rewards>.info-tip{flex-shrink:0;margin:0}
+.quest-reward-unavailable{margin:8px 0 12px;font-size:13px;color:var(--muted,var(--blue));line-height:1.5;word-break:keep-all}
+.quest-reward-unavailable[hidden]{display:none}
 </style></head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
@@ -1081,11 +1081,14 @@ button:is(#manualRestore,#photoReset,#photoApply,#detailAdd):disabled{opacity:.4
 <h2 data-tip-key="상품">상품</h2>
 <div class="product-title-meta">
 <span class="detail-summary" id="stage2DetailSummary"></span>
-<p id="questRewardNote" class="quest-reward-note"><strong>퀘스트 보상</strong> · 선택한 보상을 상품·중간 자원 보유량 계산에 합산합니다.</p>
-<div id="wikiQuestRewards" class="quest-reward-options" role="group" aria-label="퀘스트 예정 보상"></div>
 </div></div><span class="section-actions">
 <button data-detail-group="2" aria-label="상품 상세 설정"><span class="detail-wide-label">상품 </span>상세 설정</button></span>
 </div>
+<div class="quest-rewards" id="questRewardGroup" hidden>
+ <div id="wikiQuestRewards" class="quest-reward-options" role="group" aria-label="상품·중간 자원 퀘스트 보상"></div>
+ <button type="button" class="info-tip" data-tip="아직 받지 않은 보상만 선택하세요. 이미 받았다면 현재 보유량에 입력하세요." data-help-label="상품·중간 자원 퀘스트 보상" aria-label="상품·중간 자원 퀘스트 보상 설명">i</button>
+</div>
+<p id="questRewardUnavailable" class="quest-reward-unavailable" hidden>이 불가사의의 퀘스트 보상은 위키에서 확인되지 않았습니다.</p>
 <div class="wrap">
 <table class="prodtable" id="t2"><thead></thead><tbody></tbody></table>
 </div>
@@ -1320,8 +1323,10 @@ const productOrder=['커피','향','오일 램프','카펫'];
 const rawOrder=['커피콩','황동','몰약','석유','면화'];
 // Heroes of History Wiki, Allied Cultures → The Desert Trail Gambit (Petra) → Quests.
 const PETRA_QUEST_REWARDS = {
-  seed: {name:'From Seed to Summit', items:{'커피콩':12500,'향':7000,'오일 램프':1500}},
-  distinction: {name:'Marks of Distinction', items:{'커피':25000,'향':14000,'오일 램프':3000,'카펫':1500}}
+  prosperity: {title:'번영의 촉매', items:{'커피콩':500,'몰약':220,'황동':300}},
+  waterNetwork: {title:'수로망', items:{'커피콩':1000,'몰약':500,'황동':750}},
+  seed: {title:'씨앗에서 정상까지', items:{'커피콩':12500,'향':7000,'오일 램프':1500}},
+  distinction: {title:'탁월함의 증표', items:{'커피':25000,'향':14000,'오일 램프':3000,'카펫':1500}}
 };
 function questRewards(){return activeWonder==='petra'?PETRA_QUEST_REWARDS:{};}
 const productBuilding={'커피':'커피 제조자','향':'향 제조자','오일 램프':'오일 램프 제조자','카펫':'카펫 제조자'};
@@ -1645,20 +1650,19 @@ function plannedProductStock(name) {
   return app.products[name].stock + selectedQuestBonus(name);
 }
 function syncQuestRewards() {
-  const options = $('wikiQuestRewards');
-  $('questRewardNote').hidden=options.hidden=activeWonder!=='petra';
-  if (options.dataset.wonder!==activeWonder) {
-    options.dataset.wonder=activeWonder;
-    options.innerHTML = Object.entries(questRewards()).map(([phase,reward]) => {
-      const amounts = Object.entries(reward.items).map(([name,qty]) => name+' +'+fmtQty(qty));
-      return '<label class="quest-bundle" title="'+reward.name+'"><input type="checkbox" data-quest-phase="'+phase
-        +'" aria-label="'+reward.name+': '+amounts.join(', ')+'"><span class="quest-bundle-amounts">'
-        +amounts.map((amount,index)=>'<span>'+amount+(index<amounts.length-1?' ·':'')+'</span>').join('')
-        +'</span></label>';
+  const options=$('wikiQuestRewards');
+  const rewards=questRewards();
+  const hasRewards=Object.keys(rewards).length>0;
+  $('questRewardGroup').hidden=!hasRewards;
+  $('questRewardUnavailable').hidden=hasRewards;
+  if(hasRewards&&!options.hasChildNodes()){
+    options.innerHTML=Object.entries(rewards).map(([phase,{title,items}])=>{
+      const amounts=Object.entries(items).map(([name,qty])=>name+' +'+fmtQty(qty)).join(' · ');
+      return '<label><input type="checkbox" data-quest-phase="'+phase+'"><span><strong>'+title+' 보상</strong><small>'+amounts+'</small></span></label>';
     }).join('');
   }
-  for (const checkbox of options.querySelectorAll('input')) {
-    checkbox.checked = app.settings.questRewards[checkbox.dataset.questPhase]===true;
+  for(const checkbox of options.querySelectorAll('input')){
+    checkbox.checked=app.settings.questRewards[checkbox.dataset.questPhase]===true;
   }
 }
 function wonderNeed(product){if(app.wonder.tgt<=app.wonder.cur)return 0;let sum=0;for(let lv=app.wonder.cur+1;lv<=app.wonder.tgt;lv++)sum+=num(wonderCost(lv)?.[product],0);return sum;}
@@ -2266,7 +2270,7 @@ resourceRequiredHours=function(name,amount){
 function rowInput(k,v,extra=''){return '<input type="number" step="'+(k==='lv'?'1':'any')+'" data-k="'+k+'" value="'+v+'" '+extra+'>';}
 function rowMode(name,disabled){const group=detailGroup(name),s=app[group][name],building=(group==='resources'?resourceBuilding:productBuilding)[name];if(name==='금화')return '연속';return '<select data-k="mode" '+disabled+'>'+modeOptions(building,s.lv,s.mode)+'</select>';}
 function questBonusBadge(reward){
- return reward?'<span class="badge quest-bonus-badge" aria-label="퀘스트 보상 '+fmtQty(reward)+'">+'+fmtQty(reward)+'</span>':'';
+ return reward?'<small class="quest-reward-badge">퀘스트 +'+fmtQty(reward)+'</small>':'';
 }
 function nativeRow(name){const group=detailGroup(name),s=app[group][name],enabled=group==='resources'?resourceDetailEnabled(name):detailEnabled(name),dis=enabled?'disabled':'',out=group==='resources'?resourceOutput(name):productOutput(name),use=group==='resources'?fmtQty(resourceConsumption(name)):rawOrder.map(raw=>{
  const amount=productUse(name,raw);
