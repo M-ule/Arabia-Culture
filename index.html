@@ -1440,21 +1440,57 @@ body main .panel .summary .metric strong{font-size:20px;line-height:1.5;font-wei
  #panel-wonder #ta tr.ui-group-divider{border-block-start:3px solid var(--ui-group-divider)!important;margin-block-start:12px}
  #panel-wonder #ta tr.ui-group-divider>td{border-block-start:0!important}
 }
-body main .panel :is(.wonder-level-field,label:has(> .number-step > #curLv),label:has(> .number-step > #tgtLv)) > :is(.number-step,.step-wrap){
- display:flex!important;align-items:stretch!important;box-sizing:border-box;width:120px!important;max-width:120px!important;min-width:0!important;flex:0 0 120px!important;height:40px!important;min-height:40px!important;overflow:hidden;
+#panel-wonder [data-wonder-levels] .wonder-level-field > .number-step{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 28px;
+ grid-template-rows:minmax(0,1fr);
+ align-items:stretch;
+ box-sizing:border-box;
+ width:120px;
+ max-width:100%;
+ min-width:0;
+ height:40px;
+ min-height:40px;
 }
-body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > input{
- width:0!important;min-width:0!important;max-width:none!important;flex:1 1 0%!important;height:100%!important;min-height:0!important;margin:0!important;box-sizing:border-box;
+#panel-wonder [data-wonder-levels] .wonder-level-field > .number-step > input{
+ box-sizing:border-box;
+ width:100%!important;
+ min-width:0;
+ max-width:100%;
+ height:100%;
+ min-height:0;
+ margin:0!important;
+ padding-inline:6px;
 }
-body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.number-arrows,.step-controls,.ui-standard-step-controls){
- display:flex!important;flex-direction:column!important;align-items:stretch!important;width:28px!important;min-width:28px!important;flex:0 0 28px!important;height:100%!important;box-sizing:border-box;
+#panel-wonder [data-wonder-levels] .wonder-level-field .number-arrows{
+ display:grid;
+ grid-template-rows:repeat(2,minmax(0,1fr));
+ box-sizing:border-box;
+ width:100%;
+ min-width:0;
+ height:100%;
 }
-body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.number-arrows,.step-controls,.ui-standard-step-controls) > button{
- display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0%!important;width:100%!important;height:auto!important;min-height:0!important;min-width:0!important;padding:0!important;margin:0!important;font-size:11px!important;line-height:1!important;white-space:nowrap!important;overflow:hidden;
+#panel-wonder [data-wonder-levels] .wonder-level-field .number-arrows > button{
+ display:grid;
+ place-items:center;
+ width:100%;
+ height:100%;
+ min-width:0;
+ min-height:0;
+ margin:0;
+ padding:0;
+ font-size:11px;
+ line-height:1;
+ touch-action:manipulation;
 }
 @media(max-width:720px){
- body main .panel :is(.wonder-level-field,label:has(> .number-step > #curLv),label:has(> .number-step > #tgtLv)) > :is(.number-step,.step-wrap){height:44px!important;min-height:44px!important}
- body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.number-arrows,.step-controls,.ui-standard-step-controls){width:38px!important;min-width:38px!important;flex-basis:38px!important}
+ #panel-wonder [data-wonder-levels] .wonder-level-field > .number-step{
+  grid-template-columns:minmax(0,1fr) 38px;
+  width:100%;
+  max-width:100%;
+  height:44px;
+  min-height:44px;
+ }
 }
 
 </style>
@@ -1640,8 +1676,8 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
 <div class="settings-actions"><button id="wonderView" aria-controls="tw ts ta sleepPurchaseTable targetPurchaseTable">상세 보기 ▼</button></div>
 </div>
 <div class="settings" data-wonder-levels>
-<div class="control-field wonder-level-field"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"></div>
-<div class="control-field wonder-level-field"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"></div><span class="wonder-context" id="wonderContext" aria-live="polite">
+<div class="control-field wonder-level-field"><label for="curLv">현재 레벨</label><input id="curLv" aria-label="현재 레벨" type="number" min="0" max="50" step="1" inputmode="numeric"></div>
+<div class="control-field wonder-level-field"><label for="tgtLv">목표 레벨</label><input id="tgtLv" aria-label="목표 레벨" type="number" min="0" max="50" step="1" inputmode="numeric"></div><span class="wonder-context" id="wonderContext" aria-live="polite">
 <span>불가사의</span><strong id="wonderContextName">페트라</strong><span>보너스</span><strong id="wonderBonusLevel"></strong>
 </span>
 
@@ -1812,7 +1848,7 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
 </div>
 </div>
 </section>
-<footer>제작자 Mule · 수정일 2026. 11. 20.</footer>
+<footer>제작자 Mule · 수정일 2026. 12. 10.</footer>
 </main>
 <dialog id="photoImportDialog" aria-labelledby="photoImportTitle">
 <div class="modalhead"><h2 id="photoImportTitle">게임 사진으로 입력</h2><button id="photoImportClose" type="button">닫기</button></div>
@@ -4233,54 +4269,7 @@ el('photoFiles').onchange=()=>{
   if(legend && !legend.querySelector('.legend-box')){
    legend.innerHTML='<span class="legend-item"><span class="legend-box legend-input" aria-hidden="true"></span>노란 칸에 입력</span>';
   }
-  ['curLv','tgtLv'].forEach(function(id){
-   var input=document.getElementById(id);
-   if(!input || input.closest('.step-wrap,.number-step'))return;
-   var label=document.querySelector('label[for="'+id+'"]');
-   var parent=input.parentNode;
-   if(parent && parent.matches && parent.matches('label')){
-    parent.classList.add('ui-standard-level-field');
-   }else if(parent && parent.classList){
-    parent.classList.add('ui-standard-level-field');
-   }
-   input.classList.add('ui-standard-level-input');
-   if(!input.hasAttribute('step'))input.step='1';
-   if(!input.getAttribute('aria-label'))input.setAttribute('aria-label',id==='curLv'?'현재 레벨':'목표 레벨');
-   var wrap=document.createElement('span');
-   wrap.className='step-wrap ui-standard-level-step';
-   var controls=document.createElement('span');
-   controls.className='ui-standard-step-controls';
-   [[1,'▲','늘리기'],[-1,'▼','줄이기']].forEach(function(item){
-    var btn=document.createElement('button');
-    btn.type='button';
-    btn.className='ui-standard-step-btn';
-    btn.dataset.delta=String(item[0]);
-    btn.textContent=item[1];
-    btn.setAttribute('aria-label',(id==='curLv'?'현재 레벨':'목표 레벨')+' '+item[2]);
-    controls.appendChild(btn);
-   });
-   parent.insertBefore(wrap,input);
-   wrap.appendChild(input);
-   wrap.appendChild(controls);
-  });
  }
- document.addEventListener('click',function(event){
-  var button=event.target.closest && event.target.closest('.ui-standard-step-btn');
-  if(!button)return;
-  var wrap=button.closest('.ui-standard-level-step');
-  var input=wrap&&wrap.querySelector('input[type="number"]');
-  if(!input || input.disabled)return;
-  var d=Number(button.dataset.delta)||0;
-  try{input.stepUp(d);}catch(e){
-   var v=Number(input.value)||0;
-   var next=v+d;
-   if(input.min!=='')next=Math.max(next,Number(input.min));
-   if(input.max!=='')next=Math.min(next,Number(input.max));
-   input.value=String(next);
-  }
-  input.dispatchEvent(new Event('input',{bubbles:true}));
-  input.dispatchEvent(new Event('change',{bubbles:true}));
- });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyChinaMeasurements,{once:true});
  else applyChinaMeasurements();
 })();
