@@ -634,7 +634,6 @@ input[aria-invalid]{border-color:var(--red)}
 /* Shared field sizing and mobile card alignment. */
 .product-title-meta{align-items:center;gap:4px 10px}
 #goalSummary .metric small{display:block;line-height:1.5;overflow-wrap:anywhere}
-#ta .adjust-product-start>td{border-top:2px solid var(--line)}
 @media(min-width:721px){
  #productionSettings .control-field>.number-step,#sleepCard .control-field>.number-step,
  #panel-city .city-settings .control-field>.number-step{width:120px}
@@ -651,8 +650,6 @@ input[aria-invalid]{border-color:var(--red)}
  #wonderContext{grid-column:1/-1}
  #conversionCard #tc{width:520px;min-width:520px}
  #conversionCard #tc tr>*{height:42px}
- #ta .adjust-product-start{margin-top:14px}
- #ta .adjust-product-start>td{border-top:0}
 }
 #detailDialog{width:min(840px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
 #detailDialog[open]{display:flex;flex-direction:column}
@@ -1436,12 +1433,12 @@ body main .panel .summary .metric strong{font-size:20px;line-height:1.5;font-wei
 </style>
 <style id="china-ui-followup-20261210">
 /* China-style group separators and single-layer level steppers. */
-:root{--ui-group-divider:#bd965e}
-main .panel table tr.ui-group-divider > :is(td,th){border-top:3px solid var(--ui-group-divider)!important}
+:root{--ui-group-divider:#9f753e}
+#panel-wonder :is(#ta,#tc) tr.ui-group-divider>td{border-block-start:3px solid var(--ui-group-divider)!important}
+#panel-wonder .purchase-details{border-block-start:3px solid var(--ui-group-divider);padding-block-start:12px}
 @media(max-width:720px){
- main .panel table tr.ui-group-divider{border-top:3px solid var(--ui-group-divider)!important}
- main .panel table tr.ui-group-divider > :is(td,th){border-top-width:1px!important}
- main .panel table tr.ui-group-divider > :first-child{border-top:3px solid var(--ui-group-divider)!important}
+ #panel-wonder #ta tr.ui-group-divider{border-block-start:3px solid var(--ui-group-divider)!important;margin-block-start:12px}
+ #panel-wonder #ta tr.ui-group-divider>td{border-block-start:0!important}
 }
 body main .panel :is(.wonder-level-field,label:has(> .number-step > #curLv),label:has(> .number-step > #tgtLv)) > :is(.number-step,.step-wrap){
  display:flex!important;align-items:stretch!important;box-sizing:border-box;width:120px!important;max-width:120px!important;min-width:0!important;flex:0 0 120px!important;height:40px!important;min-height:40px!important;overflow:hidden;
@@ -2358,7 +2355,7 @@ function requiredPowerIndex(a){const v=requiredPowerEquivalent(a);return Number.
 function powerDifferenceIndex(a){const c=currentPowerIndex(a),r=requiredPowerIndex(a);return Number.isFinite(c)&&Number.isFinite(r)?c-r:null;}
 function fmtSignedPower(v){if(v===null||v===undefined||!Number.isFinite(v))return '—';const r=tidyZero(Math.round(v*10)/10);return r>0?'+'+fmtPower(r):fmtPower(r);}
 function adjustmentRow(a){
-  const c=currentPowerIndex(a),r=requiredPowerIndex(a),d=powerDifferenceIndex(a),cls=d===null?'':(d<0?'remain-bad':'remain-ok'),rowCls=a.kind==='상품'&&a.name===productOrder[0]?' class="adjust-product-start"':'';
+  const c=currentPowerIndex(a),r=requiredPowerIndex(a),d=powerDifferenceIndex(a),cls=d===null?'':(d<0?'remain-bad':'remain-ok'),rowCls=a.kind==='상품'&&a.name===productOrder[0]?' class="ui-group-divider"':'';
   return '<tr'+rowCls+'><td class="name">'+a.name+'</td><td class="num calc '+cls+'">'+(d===null?'<span class="adj-warn">—</span>':fmtSignedPower(d))+'</td><td class="num calc">'+(c===null?'—':fmtPower(c))+'</td><td class="num calc">'+(r===null?'<span class="adj-warn">—</span>':fmtPower(r))+'</td><td class="num calc">'+(a.remain===null?'—':fmtQty(a.remain))+'</td></tr>';
 }
 function renderAdjustment(){const pa={};productOrder.forEach(n=>pa[n]=productAdjustment(n));const rows=[...resourceOrder.map(n=>resourceAdjustment(n,pa)),...productOrder.map(n=>pa[n])];document.querySelector('#ta tbody').innerHTML=rows.map(adjustmentRow).join('');}
@@ -2933,8 +2930,8 @@ renderWonder=function(){
 };
 function powerStatus(diff) { return diff === null ? '' : diff < 0 ? 'bad' : 'ok'; }
 renderSleepReserve=function(){const plan=sleepPurchasePlan(),purchases=purchaseTotals(plan.total);renderPurchaseBreakdown('sleepPurchaseTable',purchases,plan);const labels=[{label:'자원',tip:''},'생산력 차이','현재 생산력',{label:'필요 생산력',tip:'보유량과 취침 전 소비량을 반영해, 예약분을 확보하는 데 필요한 생산력입니다.'},'총 구매 필요량',{label:'취침 전 확보량',tip:''},{label:'잔여/부족',tip:'취침 전 확보량 − 총 구매 필요량입니다. 음수이면 취침 전에 더 확보해야 합니다.'}];$('ts').innerHTML=head(labels)+'<tbody>'+resourceOrder.map(n=>{const a=sleepResourcePower(n,purchases);return '<tr>'+td(n)+td(a.diff===null?'운영 시간 확인':fmtSignedPower(a.diff),'calc '+powerStatus(a.diff))+td(fmtPower(a.current),'calc detailcol')+td(fmtPower(a.needed),'calc detailcol')+td(compact(a.required),'calc detailcol')+td(compact(a.projected),'calc detailcol')+td(compact(a.remain),'calc detailcol '+(a.remain<0?'bad':'ok'))+'</tr>';}).join('')+'</tbody>';labelInputs('sleepTable');};
-renderAdjustment=function(){renderPurchaseBreakdown('targetPurchaseTable',purchaseTotals(adjustedRawConsumption()));$('ta').innerHTML=head([{label:'생산 항목',tip:''},'생산력 차이','현재 생산력','필요 생산력'])+'<tbody>'+currentAdjustments().map(a=>{const diff=powerDifferenceIndex(a);return '<tr'+(a.name===productOrder[0]?' class="adjust-product-start"':'')+'>'+td(a.name)+td(diff===null?'운영 시간 확인':fmtSignedPower(diff),'calc '+powerStatus(diff))+td(fmtPower(currentPowerIndex(a)),'calc detailcol')+td(fmtPower(requiredPowerIndex(a)),'calc detailcol')+'</tr>';}).join('')+'</tbody>';labelInputs('powerTable');};
-renderConversion=function(){$('tc').innerHTML=head([{label:'생산 항목',tip:''},{label:'생산 방식',tip:''},'Lv1','Lv2','Lv3','Lv4','Lv5','Lv6'])+'<tbody>'+[...resourceOrder,...productOrder].flatMap(name=>{const building=(resourceBuilding[name]||productBuilding[name]),modes=useResourceHourlyRate(name)?[name==='금화'?'연속':'30분']:[...new Set(nativeRows(name).map(r=>r.mode||app[detailGroup(name)][name].mode))];return modes.map(m=>'<tr>'+td(name)+td(m)+[1,2,3,4,5,6].map(lv=>{const p=info(building,lv,m);return td(p?fmtPower((name==='금화'?outputForInfoHappy(p,1,1,true,100):happyCycleOutput(p,100)*60/p.min)/benchmarkRate(name)*100):'—','calc');}).join('')+'</tr>');}).join('')+'</tbody>';labelInputs('convert');};
+renderAdjustment=function(){renderPurchaseBreakdown('targetPurchaseTable',purchaseTotals(adjustedRawConsumption()));$('ta').innerHTML=head([{label:'생산 항목',tip:''},'생산력 차이','현재 생산력','필요 생산력'])+'<tbody>'+currentAdjustments().map(a=>{const diff=powerDifferenceIndex(a);return '<tr'+(a.name===productOrder[0]?' class="ui-group-divider"':'')+'>'+td(a.name)+td(diff===null?'운영 시간 확인':fmtSignedPower(diff),'calc '+powerStatus(diff))+td(fmtPower(currentPowerIndex(a)),'calc detailcol')+td(fmtPower(requiredPowerIndex(a)),'calc detailcol')+'</tr>';}).join('')+'</tbody>';labelInputs('powerTable');};
+renderConversion=function(){$('tc').innerHTML=head([{label:'생산 항목',tip:''},{label:'생산 방식',tip:''},'Lv1','Lv2','Lv3','Lv4','Lv5','Lv6'])+'<tbody>'+[...resourceOrder,...productOrder].flatMap(name=>{const building=(resourceBuilding[name]||productBuilding[name]),modes=useResourceHourlyRate(name)?[name==='금화'?'연속':'30분']:[...new Set(nativeRows(name).map(r=>r.mode||app[detailGroup(name)][name].mode))];return modes.map((m,index)=>'<tr'+(name===productOrder[0]&&index===0?' class="ui-group-divider"':'')+'>'+td(name)+td(m)+[1,2,3,4,5,6].map(lv=>{const p=info(building,lv,m);return td(p?fmtPower((name==='금화'?outputForInfoHappy(p,1,1,true,100):happyCycleOutput(p,100)*60/p.min)/benchmarkRate(name)*100):'—','calc');}).join('')+'</tr>');}).join('')+'</tbody>';labelInputs('convert');};
 function renderPurchaseBreakdown(id, purchases, sleepPlan = null) {
   const demandColumns = sleepPlan ? ['취침 전 소비량', '예약 필요량'] : [{label:'목표 필요량',tip:'원료 수량은 정수로 올려 표시합니다. 금화와 낙타는 올리기 전 수량에 구매 단가를 적용해 계산합니다.'}];
   const labels = [{label:'원료',tip:''}, '구매 필요량', ...demandColumns, {label:'현재 보유량',tip:'입력한 원료 보유량에 선택한 퀘스트 보상을 더한 값입니다.'}, '금화', '낙타'];
@@ -4286,38 +4283,6 @@ el('photoFiles').onchange=()=>{
  });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyChinaMeasurements,{once:true});
  else applyChinaMeasurements();
-})();
-</script>
-<script id="china-ui-group-dividers-20261210">
-(function(){
- 'use strict';
- const groups=[["금화","낙타"],["커피콩","황동","몰약","석유","면화"],["커피","향","오일 램프","카펫"]];
- const normalized=x=>String(x).replace(/\s+/g,'').trim();
- const stages=new Map(groups.flatMap((group,index)=>group.map(name=>[normalized(name),index])));
- const scope=':is(#tSleep,#tPower,#tConvert,#ts,#ta,#tc,#tw,#tGoal,#goalTable,#sleepTable,#powerTable,#convert)';
- function mark(){
-  document.querySelectorAll(scope).forEach(root=>{
-   const tables=root.matches('table')?[root]:Array.from(root.querySelectorAll('table'));
-   for(const table of tables)for(const body of table.tBodies){
-    let last=null;
-    for(const row of body.rows){
-     if(row.classList.contains('conversion-continuation'))continue;
-     const cell=row.cells[0];if(!cell)continue;
-     const label=normalized(cell.textContent);
-     const stage=stages.get(label);
-     if(stage===undefined)continue;
-     row.classList.toggle('ui-group-divider',last!==null&&last!==stage);
-     last=stage;
-    }
-   }
-  });
- }
- function init(){
-  mark();
-  const root=document.querySelector('#panel-wonder,#wonder');
-  if(root)new MutationObserver(mark).observe(root,{childList:true,subtree:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 <script id="egypt-photo-ui-controller-20261210">
