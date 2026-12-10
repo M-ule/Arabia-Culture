@@ -1459,7 +1459,19 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
 }
 
 </style>
-</head><body>
+<style id="egypt-photo-ui-20261210">
+#photoImportDialog{width:min(810px,96vw);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding:20px}
+#photoImportDialog .photo-review-actions{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+#photoImportDialog .photo-review-actions[hidden]{display:none!important}
+#photoReview #photoSelectAll,#photoReview #photoDeselectAll,#photoReview #photoSkipUncertain,#photoReview>.photo-review-actions{display:none!important}
+#photoImportDialog .photo-table{width:100%;table-layout:fixed}
+#photoImportDialog .photo-table :is(td,th):first-child{width:64px}
+#photoImportDialog .photo-table :is(td,th):nth-child(2){width:30%}
+#photoImportDialog .photo-preview{max-width:100%;height:auto;object-fit:contain}
+#photoImportDialog .photo-files{grid-template-columns:minmax(0,1fr)}
+#photoImportDialog #photoFiles{width:100%;max-width:100%;min-height:48px}
+@media(max-width:720px){#photoImportDialog{padding:12px}#photoImportDialog .photo-review-actions button{flex:1;min-height:44px}#photoImportDialog .photo-table :is(td,th):first-child{width:48px}#photoImportDialog .photo-table :is(td,th){padding:6px 4px;font-size:13px}#photoImportDialog .photo-table input:not([type=checkbox]){min-width:0;width:100%;font-size:16px}}
+</style></head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
 <div class="legend muted"><div class="legend-item"><span class="chip" aria-hidden="true"></span>노란 칸에 입력</div></div>
@@ -1724,10 +1736,10 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
 <div class="modalhead"><h2 id="photoImportTitle">게임 사진으로 입력</h2><button id="photoImportClose" type="button">닫기</button></div>
 <p class="photo-description">건물 목록과 보유량 화면을 한 번에 선택하세요. 분석한 값은 확인 후 적용할 수 있습니다. 기초·중간 자원은 상단에 보유량이 보이는 시장 화면을 함께 올려 주세요.</p><div class="photo-files"><div class="photo-file"><label for="photoFiles">게임 사진<input id="photoFiles" type="file" accept="image/*" multiple></label></div></div><div class="bar photo-scan-actions"><button id="photoScan" type="button">사진 분석</button><button id="photoReset" type="button" disabled>선택 초기화</button></div>
 <p id="photoStatus" class="status" role="status"></p>
-<div id="photoReview"></div>
+<div id="photoReviewActions" class="bar photo-review-actions" hidden><button id="photoCheckAll" type="button" disabled>전체 체크</button><button id="photoApply" type="button" aria-describedby="photoApplyStatus" disabled>적용</button></div><div id="photoReview" class="photo-review"></div>
 <div class="photo-apply-footer">
 <p id="photoApplyStatus" class="status" role="status"></p>
-<button id="photoApply" type="button" aria-describedby="photoApplyStatus" disabled>확인한 값 적용</button>
+
 </div>
 </dialog>
 <dialog id="detailDialog" aria-labelledby="detailTitle">
@@ -4223,7 +4235,29 @@ el('photoFiles').onchange=()=>{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
-</body></html>
+<script id="egypt-photo-ui-controller-20261210">
+(function(){
+ const dialog=document.getElementById('photoImportDialog'),review=document.getElementById('photoReview'),actions=document.getElementById('photoReviewActions'),all=document.getElementById('photoCheckAll'),apply=document.getElementById('photoApply');
+ if(!dialog||!review||!actions||!all||!apply)return;
+ function boxes(){return [...review.querySelectorAll('input[type=checkbox]')];}
+ function sync(){const list=boxes();actions.hidden=!list.length;all.disabled=!list.some(b=>!b.disabled);}
+ function valid(input){if(!input||!input.value.trim())return false;const t=input.value.trim().replace(/,/g,'');return /^\d+(?:\.\d+)?[KMkm]?$/.test(t);}
+ all.addEventListener('click',()=>{
+  const old=review.querySelector('#photoSelectAll')||[...review.querySelectorAll('button')].find(b=>b.textContent.trim()==='모두 선택');
+  if(old){old.click();sync();return;}
+  for(const b of boxes()){
+   const row=b.closest('tr');
+   const inputs=[...row.querySelectorAll('input:not([type=checkbox])')];
+   b.checked=!b.disabled&&inputs.length>0&&inputs.every(valid);
+   b.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  sync();
+ });
+ new MutationObserver(sync).observe(review,{childList:true,subtree:true});
+ review.addEventListener('change',sync);review.addEventListener('input',sync);
+ sync();
+})();
+</script></body></html>
 
 
 
