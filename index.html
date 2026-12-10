@@ -1535,6 +1535,27 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
  #photoImportDialog .photo-readings{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<style>
+#panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] button[data-setting-action="save"] {
+  box-sizing:border-box;
+  height:44px;
+  min-height:44px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:14px;
+  line-height:1.35;
+}
+@media(max-width:720px) {
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] button[data-setting-action="save"] {
+    grid-area:2/1;
+    width:100%;
+    min-width:0;
+    padding:7px;
+    font-size:13px;
+    white-space:normal;
+  }
+}
+</style>
 </head><body>
 <main>
 <h1>아라비아 문명 시뮬레이터</h1>
@@ -1552,8 +1573,8 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
 <h2 data-tip-key="생산 설정">생산 설정</h2>
 <div class="settings-actions">
 <button id="photoImportBtn" data-setting-action="photo" type="button">사진으로 입력</button>
-<button id="manualSave" data-setting-action="save" type="button" title="자동 저장과 별도로 복원할 생산 기준값을 보관합니다.">기준값 저장</button>
-<button id="manualRestore" data-setting-action="restore" type="button" title="별도로 저장해 둔 생산 기준값을 복원합니다." disabled>기준값 불러오기</button>
+<button id="manualSave" data-setting-action="save" type="button" title="자동 저장과 별도로 생산 입력값을 보관합니다.">생산 입력값 저장</button>
+<button id="manualRestore" data-setting-action="restore" type="button" title="별도로 저장해 둔 생산 입력값을 복원합니다." disabled>저장값 불러오기</button>
 <button id="resetBtn" data-setting-action="reset" class="danger">초기화</button>
 <button id="prodView" data-setting-action="view" aria-controls="t1 t2 t3">상세 보기 ▼</button>
 </div>
@@ -3045,18 +3066,18 @@ function initializeNativeUI(){
  const restoreProduction = () => {
   try {
    const raw = localStorage.getItem(baselineKey());
-   if (!raw) { $('resetStatus').textContent = '저장한 기준값이 없습니다'; return; }
+   if (!raw) { $('resetStatus').textContent = '저장한 생산 입력값이 없습니다'; return; }
    applyProductionInputs(normalizeLoaded(JSON.parse(raw)));
    renderAll();
    saveState();
-   $('resetStatus').textContent = '기준값 불러오기 완료';
-  } catch { $('resetStatus').textContent = '기준값을 불러올 수 없습니다'; }
+   $('resetStatus').textContent = '저장값 불러오기 완료';
+  } catch { $('resetStatus').textContent = '저장값을 불러올 수 없습니다'; }
  };
  $('manualSave').onclick = () => {
   try {
    localStorage.setItem(baselineKey(), JSON.stringify(productionSnapshot()));
-   $('resetStatus').textContent = '기준값 저장 완료';
-  } catch { $('resetStatus').textContent = '기준값을 저장할 수 없습니다'; }
+   $('resetStatus').textContent = '생산 입력값 저장 완료';
+  } catch { $('resetStatus').textContent = '생산 입력값을 저장할 수 없습니다'; }
   refreshRestore();
  };
  $('manualRestore').onclick = restoreProduction;
