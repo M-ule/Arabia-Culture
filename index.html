@@ -924,7 +924,7 @@ h1{margin:0 0 12px}
 @media(min-width:721px){
  #panel-prod #productionSections #t1 th{width:auto}
  #panel-prod:not(.expanded) #productionSections #t1 th:first-child{width:12%}
- #panel-prod:not(.expanded) #productionSections #t1 th:is([data-label="시간당 생산량"],[data-label="생산 설정"]){width:22%}
+ #panel-prod:not(.expanded) #productionSections #t1 th[data-label="시간당 생산량"]{width:22%}
  #panel-prod:not(.expanded) #productionSections #t1 th[data-label="현재 보유량"]{width:23%}
  #panel-prod:not(.expanded) #productionSections #t1 th[data-label="잔여/부족"]{width:25%}
  #panel-prod:not(.expanded) #productionSections #t1 th[data-label="소요 시간"]{width:18%}
@@ -2027,7 +2027,7 @@ body dialog :is(.term-help-head,.modalhead,.detail-head)+p {font-size:var(--type
 </div>
 </div>
 </section>
-<footer>제작자 Mule · 수정일 2026. 12. 10.</footer>
+<footer>제작자 Mule · 수정일 2026. 12. 18.</footer>
 </main>
 <dialog id="photoImportDialog" aria-labelledby="photoImportTitle">
 <div class="modalhead"><h2 id="photoImportTitle">게임 사진으로 입력</h2><button id="photoImportClose" type="button">닫기</button></div>
@@ -3061,9 +3061,9 @@ function nativeRow(name){const group=detailGroup(name),s=app[group][name],enable
 renderTables=function(){
  for(const [id,names] of [['t1',resourceOrder],['t2',productOrder]]){
   const isResource=id==='t1';
-  const resourceLabel=resourceOrder.some(resourceDetailEnabled)?'생산 설정':'시간당 생산량';
+  const resourceLabel='시간당 생산량';
   const configuration=isResource
-   ?[{label:resourceLabel,tip:'게임에 표시된 시간당 생산량을 입력하거나 상세 설정에서 건물 구성을 적용하세요.'}]
+   ?[{label:resourceLabel,tip:'게임에 표시된 실제 시간당 생산량을 입력하세요. 상세 설정을 적용한 자원은 건물 구성으로 계산합니다.'}]
    :['레벨','생산 방식','건물 수','행복도(%)'];
   const labels=[{label:isResource?'자원':'상품',tip:''},...configuration,'운영 시간(h)','현재 보유량'];
   if(isResource)labels.push('잔여/부족');
