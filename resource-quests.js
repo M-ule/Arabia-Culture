@@ -1,7 +1,7 @@
 // Heroes of History Wiki → Allied Cultures → Quests. Step numbers follow the wiki.
 const RESOURCE_QUEST_GROUPS = [
-  ["시장의 성장",[["raw-7-complete",null,{"금화":2500,"낙타":1000}]]],
-  ["씨앗에서 정상까지",[["raw-8-8",8,{"금화":10000}]]],
+  ["시장의 성장",[["raw-7-5",5,{"금화":4000}],["raw-7-complete",null,{"금화":2500,"낙타":1000}]]],
+  ["씨앗에서 정상까지",[["raw-8-5",5,{"낙타":500}],["raw-8-6",6,{"낙타":700}],["raw-8-8",8,{"금화":10000}]]],
   ["탁월함의 증표",[["raw-9-3",3,{"낙타":1500}],["raw-9-4",4,{"금화":20000}]]]
 ];
 const RESOURCE_QUEST_LABELS = {};
@@ -9,7 +9,10 @@ const RESOURCE_QUEST_CURRENCY = "디르함";
 
 // Completion requirements paraphrased from https://heroesofhistory.wiki/allied-cultures#quests
 const QUEST_CONDITIONS = {
+  "raw-7-5": "‘중앙 바자르’ 연구 완료 및 바자르 제안 50건 수락.",
   "raw-7-complete": "전체 5단계 완료. 마지막 단계 조건은 ‘중앙 바자르’ 연구 완료 및 바자르 제안 50건 수락.",
+  "raw-8-5": "바자르 석유 제안 2건 수락 및 오일 램프 500개 수집.",
+  "raw-8-6": "Lv.3 특수 관개 시설 1개 및 관개 1단계 이상인 건물 8개 보유.",
   "raw-8-8": "아라비아 기술 22개 연구 완료 및 Lv.3 건물 10개 보유.",
   "raw-9-3": "Lv.3 카펫 제조자 1개 또는 Lv.4 호화 작업장 1개 보유.",
   "raw-9-4": "바자르 면화 제안 2건 수락 및 카펫 100개 수집.",
